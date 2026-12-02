@@ -33,3 +33,11 @@ Diario de la práctica
 9. Abro "cli/bin/cli.dart", sustituyo todo su contenido por el import de "package:command_runner/command_runner.dart" y un main async que crea un "CommandRunner" y hace "await runner.run(arguments)", con lo que desaparecen printUsage, searchWikipedia y getWikipediaArticle
 10. Compruebo con "dart run bin/cli.dart wikipedia Computer_programming" y veo que imprime "CommandRunner received arguments: [wikipedia, Computer_programming]"
 
+#### Lesson 05 ####
+1. Creo "command_runner/lib/src/arguments.dart" y defino el enum "OptionType" con los valores "flag" y "option"
+2. Añado la clase "Option" empezando solo con los campos "name" y "type" y un constructor con "this.name" y el parámetro con nombre "required this.type"
+3. Amplío "Option" con los campos opcionales "help", "abbr", "defaultValue" y "valueHelp" (nullables) y añado el getter "usage" que formatea el texto según si hay abreviatura o no
+4. Añado al final del archivo la clase "ArgResults" con "command", "commandArg" y el mapa "options" (Map<Option, Object?>), y los métodos "flag", "hasOption" y "getOption" (este devuelve un record)
+5. Abro "command_runner/lib/command_runner.dart" y añado "export 'src/arguments.dart'" junto al export de "command_runner_base.dart"
+6. Sustituyo "cli/bin/cli.dart" por un main de prueba que crea una "Option" llamada "verbose" de tipo flag con abreviatura "v" e imprime su "name" y su "usage"
+7. Compruebo con "dart run bin/cli.dart" que imprime "Defined option: verbose" y "Usage: -v,--verbose: Display extra logging information."
