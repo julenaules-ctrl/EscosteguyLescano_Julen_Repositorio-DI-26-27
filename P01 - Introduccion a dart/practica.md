@@ -55,3 +55,15 @@ Diario de la práctica
 10. Creo "command_runner/lib/src/help_command.dart" con la clase "HelpCommand" que extiende "Command", registra el flag "verbose" y la opción "command" en el constructor, y en "run" construye el mensaje de uso recorriendo "runner.commands"
 11. Abro "cli/bin/cli.dart" y lo sustituyo por un main que crea el "CommandRunner" y le añade "HelpCommand()" con cascada ("..addCommand")
 12. Compruebo con "dart run bin/cli.dart help" que imprime el usage y la línea del comando help
+
+#### Lesson 07 ####
+1. Creo "command_runner/lib/src/exceptions.dart" y defino la clase "ArgumentException" que extiende "FormatException", con los campos "command" y "argumentName" y un "toString" que devuelve "ArgumentException: $message"
+2. Abro "command_runner/lib/src/command_runner_base.dart" y añado los imports "dart:async" y "exceptions.dart"
+3. Añado al "CommandRunner" un constructor con el parámetro opcional "onError" y la propiedad "FutureOr<void> Function(Object)? onError"
+4. Envuelvo el contenido del método "run" en un "try/catch" con "on Exception catch", que llama a "onError" si existe y si no hace "rethrow" para conservar el stack trace
+5. Sustituyo el método "parse" entero por la versión con validaciones que lanzan "ArgumentException" (comando no reconocido, varios comandos, opción desconocida, opción sin valor y más de un argumento)
+6. Añado el método privado "_removeDash" para quitar los guiones de "-v" y "--verbose"
+7. Abro "cli/bin/cli.dart" y paso un "onError" al "CommandRunner" que relanza los "Error" e imprime las "Exception"
+8. Abro "command_runner/lib/command_runner.dart" y añado "export 'src/exceptions.dart'" para que la excepción sea pública
+9. Compruebo con "dart run bin/cli.dart invalid_command" que imprime "ArgumentException: The first word of input must be a command."
+10. Compruebo con "dart run bin/cli.dart help" que el comando help sigue funcionando
