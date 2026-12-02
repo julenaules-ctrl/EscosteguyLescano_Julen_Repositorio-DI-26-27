@@ -20,3 +20,16 @@ Diario de la práctica
 4. Marco "searchWikipedia" como "async", cambio el "?? ''" por un check que, si el input es null o vacío, imprime un mensaje y sale con "return", y sustituyo los prints simulados por "await getWikipediaArticle(articleTitle)" imprimiendo el resultado
 5. Cambio en el main el comando "search" por "wikipedia" (sin async en el main porque no espera a searchWikipedia) y actualizo el "printUsage"
 6. Compruebo con "dart run bin/cli.dart wikipedia "Dart_(programming_language)"" y "dart run bin/cli.dart wikipedia" escribiendo "Flutter_(software)" cuando lo pide
+
+#### Lesson 04 ####
+1. Veo el vídeo del ecosistema de Dart: lenguaje, plataforma, DevTools y pub.dev, y la compilación dual con JIT en desarrollo y AOT en producción
+2. Me pongo en la raíz "dartpedia" y creo el paquete con "dart create -t package command_runner"
+3. Abro "command_runner/lib/command_runner.dart", borro el contenido de ejemplo y dejo "library;" con "export 'src/command_runner_base.dart'" para que la clase sea pública
+4. Abro "command_runner/lib/src/command_runner_base.dart", borro lo que venía y creo la clase "CommandRunner" con un método "run" (Future<void> con async) que solo imprime los argumentos recibidos
+5. Actualizo "command_runner/example/command_runner_example.dart" para que use "CommandRunner" en vez de la clase "Awesome" que venía por defecto
+6. Elimino "command_runner/test/command_runner_test.dart" con "rm" porque testeaba la clase "Awesome" que ya no existe
+7. Abro el "pubspec.yaml" de la carpeta cli (no el de command_runner), añado "publish_to: none" debajo del name y añado "command_runner" con "path: ../command_runner" bajo "dependencies"
+8. Ejecuto "dart pub get" desde la carpeta cli para que coja la dependencia local
+9. Abro "cli/bin/cli.dart", sustituyo todo su contenido por el import de "package:command_runner/command_runner.dart" y un main async que crea un "CommandRunner" y hace "await runner.run(arguments)", con lo que desaparecen printUsage, searchWikipedia y getWikipediaArticle
+10. Compruebo con "dart run bin/cli.dart wikipedia Computer_programming" y veo que imprime "CommandRunner received arguments: [wikipedia, Computer_programming]"
+
