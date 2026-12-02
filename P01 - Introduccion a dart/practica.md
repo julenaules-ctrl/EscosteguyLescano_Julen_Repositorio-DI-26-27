@@ -41,3 +41,17 @@ Diario de la práctica
 5. Abro "command_runner/lib/command_runner.dart" y añado "export 'src/arguments.dart'" junto al export de "command_runner_base.dart"
 6. Sustituyo "cli/bin/cli.dart" por un main de prueba que crea una "Option" llamada "verbose" de tipo flag con abreviatura "v" e imprime su "name" y su "usage"
 7. Compruebo con "dart run bin/cli.dart" que imprime "Defined option: verbose" y "Usage: -v,--verbose: Display extra logging information."
+
+#### Lesson 06 ####
+1. Abro "command_runner/lib/src/arguments.dart" y defino la clase abstracta "CliElement" debajo del enum "OptionType" con los getters "name", "help", "defaultValue", "valueHelp" y "usage"
+2. Modifico la clase "Option" para que use "extends CliElement" y marco con "@override" los campos que implementan los getters abstractos y el getter "usage", dejando "abbr" y "type" como propios de Option
+3. Añado arriba del archivo los imports "dart:async", "dart:collection" y "command_runner_base.dart"
+4. Defino la clase abstracta "Command" que extiende "CliElement" con "name", "description", "requiresArgument", "late CommandRunner runner" y los campos "help", "defaultValue" y "valueHelp"
+5. Añado a "Command" la lista privada "_options", el getter "options" como "UnmodifiableSetView" y los métodos "addFlag" y "addOption" para registrar opciones de forma controlada
+6. Termino "Command" con el método abstracto "run" (FutureOr<Object?>) y el getter "usage" que devuelve nombre y descripción
+7. Cambio en "ArgResults" el tipo de "command" de String? a "Command?" para guardar directamente el comando resuelto
+8. Abro "command_runner/lib/src/command_runner_base.dart" y sustituyo el placeholder por el CommandRunner real, con el mapa privado "_commands", el getter "commands", "run", "addCommand" (que asigna "command.runner = this"), "parse" y el getter "usage"
+9. Actualizo "command_runner/lib/command_runner.dart" para exportar también "help_command.dart"
+10. Creo "command_runner/lib/src/help_command.dart" con la clase "HelpCommand" que extiende "Command", registra el flag "verbose" y la opción "command" en el constructor, y en "run" construye el mensaje de uso recorriendo "runner.commands"
+11. Abro "cli/bin/cli.dart" y lo sustituyo por un main que crea el "CommandRunner" y le añade "HelpCommand()" con cascada ("..addCommand")
+12. Compruebo con "dart run bin/cli.dart help" que imprime el usage y la línea del comando help
