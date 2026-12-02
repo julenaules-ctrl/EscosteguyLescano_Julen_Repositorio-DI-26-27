@@ -67,3 +67,13 @@ Diario de la práctica
 8. Abro "command_runner/lib/command_runner.dart" y añado "export 'src/exceptions.dart'" para que la excepción sea pública
 9. Compruebo con "dart run bin/cli.dart invalid_command" que imprime "ArgumentException: The first word of input must be a command."
 10. Compruebo con "dart run bin/cli.dart help" que el comando help sigue funcionando
+
+#### Lesson 08 ####
+1. Creo "command_runner/lib/src/console.dart" con el import de "dart:io", la constante "ansiEscapeLiteral" y las funciones "write" y "_delayedPrint" para imprimir línea a línea con retardo
+2. Defino el enum mejorado "ConsoleColor" con los valores lightBlue, red, yellow, grey y white, que reciben sus valores RGB por un constructor "const" y los guardan en los campos "r", "g" y "b"
+3. Añado a "ConsoleColor" los getters "enableForeground" y "enableBackground", el getter estático "reset" y los métodos "applyForeground" y "applyBackground" que usan códigos ANSI
+4. Añado al final del archivo la extensión "TextRenderUtils on String" con los getters "errorText", "instructionText" y "titleText" y el método "splitLinesByLength"
+5. Abro "command_runner/lib/command_runner.dart" y añado "export 'src/console.dart'"
+6. Abro "command_runner/example/command_runner_example.dart" y lo sustituyo por la clase "PrettyEcho" que extiende "Command", con el flag "blue-only", y que colorea cada palabra con un "switch (i % 3)" usando los getters de la extensión
+7. Dejo en el main del ejemplo un "CommandRunner" con "PrettyEcho" añadido por cascada
+8. Me muevo a la carpeta "command_runner" y compruebo con "dart run example/command_runner_example.dart echo "hello world goodbye"" que cada palabra sale de un color
