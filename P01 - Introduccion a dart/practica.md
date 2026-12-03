@@ -77,3 +77,14 @@ Diario de la práctica
 6. Abro "command_runner/example/command_runner_example.dart" y lo sustituyo por la clase "PrettyEcho" que extiende "Command", con el flag "blue-only", y que colorea cada palabra con un "switch (i % 3)" usando los getters de la extensión
 7. Dejo en el main del ejemplo un "CommandRunner" con "PrettyEcho" añadido por cascada
 8. Me muevo a la carpeta "command_runner" y compruebo con "dart run example/command_runner_example.dart echo "hello world goodbye"" que cada palabra sale de un color
+
+#### Lesson 09 ####
+1. Abro "command_runner/lib/src/help_command.dart" y añado los imports "console.dart" y "exceptions.dart" junto al de "arguments.dart"
+2. Sustituyo el método "run" por una versión que usa un "StringBuffer", con tres ramas: si hay flag "verbose" imprime todos los comandos en detalle, si hay opción "command" imprime solo ese (lanzando "ArgumentException" si no existe) y si no hay nada imprime el uso básico
+3. Para sacar el valor de la opción uso el destructuring del record con "var (:option, :input) = args.getOption('command')"
+4. Añado a "HelpCommand" el método privado "_renderCommandVerbose" que formatea un comando con su uso, su ayuda, su argumento y sus opciones usando "instructionText" y una sangría
+5. Abro "command_runner/lib/src/command_runner_base.dart" y añado al constructor del "CommandRunner" el parámetro "onOutput" junto con su propiedad "FutureOr<void> Function(String)?"
+6. Actualizo el método "run" para que, si existe "onOutput", espere a que se ejecute con "await onOutput!(...)" y, si no, haga "print"
+7. Abro "cli/bin/cli.dart" y paso al "CommandRunner" un "onOutput" que llama a la función "write" (ya disponible por el export de console.dart), manteniendo el "onError"
+8. Me muevo a la carpeta "cli" y compruebo con "dart run bin/cli.dart help --verbose" que se ve el uso detallado línea a línea y con colores
+9. Compruebo también con "dart run bin/cli.dart help --command help" y con "dart run bin/cli.dart help --command nada" que en el segundo caso sale el error de comando desconocido
