@@ -122,3 +122,12 @@ Diario de la práctica
 8. Añado el tercer "test", que lee "open_search_response.json" como lista, crea un "SearchResults" y comprueba con "greaterThan(1)" que hay más de un resultado
 9. Me muevo a la carpeta "wikipedia" y ejecuto "dart test" para comprobar que todos los tests pasan
 
+#### Lesson 12 ####
+1. Abro "wikipedia/pubspec.yaml", añado "http" bajo "dependencies" y ejecuto "dart pub get" desde la carpeta wikipedia
+2. Creo la carpeta "wikipedia/lib/src/api" para meter la lógica de las llamadas a la API
+3. Creo "wikipedia/lib/src/api/summary.dart" con las funciones "getRandomArticleSummary" y "getArticleSummaryByTitle", que hacen la petición, decodifican el JSON con "jsonDecode" y devuelven un "Summary" con "fromJson", lanzando una "HttpException" si el código no es 200
+4. Creo "wikipedia/lib/src/api/search.dart" con la función "search", que pasa los parámetros de la consulta como mapa en el tercer argumento de "Uri.https" y convierte la respuesta, que es una lista, en un "SearchResults"
+5. Creo "wikipedia/lib/src/api/get_article.dart" con la función "getArticleByTitle", que usa "title.trim()" y los parámetros de consulta de "extracts" y devuelve una lista de "Article" con "listFromJson"
+6. Abro "wikipedia/lib/wikipedia.dart", borro el código de ejemplo y exporto los tres archivos de la api y los cuatro modelos para que otros paquetes puedan usarlos
+7. Borro "wikipedia/test/wikipedia_test.dart" con "rm" porque testeaba el código de ejemplo que acabo de reemplazar
+8. Me pongo en la carpeta "wikipedia" y ejecuto "dart test" para comprobar que los tres tests de los modelos siguen pasando
