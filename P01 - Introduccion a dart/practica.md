@@ -79,7 +79,17 @@ Diario de la práctica
 8. Me muevo a la carpeta "command_runner" y compruebo con "dart run example/command_runner_example.dart echo "hello world goodbye"" que cada palabra sale de un color
 
 #### Lesson 09 ####
-1. Abro "command_runner/lib/src/help_command.dart" y añado los imports "console.dart" y "exceptions.dart" junto al de "arguments.dart"
+1. Abro "command_runner/lib/src/help_command.dart" y añado los imports "console.dart" y "exceptions.dart" #### Lesson 10 ####
+1. Me pongo en la raíz "dartpedia", creo el paquete con "dart create wikipedia" y borro su carpeta "bin" con "rm -r wikipedia/bin" porque solo se usa como librería
+2. Creo el "pubspec.yaml" de la raíz con "name: _", "publish_to: none", el "sdk" igual que el mío (^3.14.0) y la lista "workspace" con cli, command_runner y wikipedia
+3. Añado "resolution: workspace" en el "pubspec.yaml" de cada uno de los tres paquetes, debajo de "version"
+4. Ejecuto "dart pub get" desde la raíz para resolver las dependencias de todo el workspace
+5. Creo la carpeta "wikipedia/lib/src/model" con "mkdir -p"
+6. Creo "wikipedia/lib/src/model/title_set.dart" con la clase "TitlesSet" y su "fromJson" que valida los tres campos con "if case" y lanza "FormatException" si no coinciden
+7. Creo "wikipedia/lib/src/model/summary.dart" con la clase "Summary" y su "fromJson" que usa un "switch" con patrones de mapa, con un caso con "description" y otro sin ella, y un caso final que lanza "FormatException"
+8. Creo "wikipedia/lib/src/model/article.dart" con la clase "Article", el método estático "listFromJson" que devuelve una lista y el método "toJson"
+9. Creo "wikipedia/lib/src/model/search_results.dart" con las clases "SearchResult" y "SearchResults", donde el "fromJson" recibe una lista y la descompone con un patrón de lista descartando las descripciones con "_"
+10. Compruebo con "dart analyze wikipedia" que no hay errores, porque en esta lección todavía no se ejecuta nadajunto al de "arguments.dart"
 2. Sustituyo el método "run" por una versión que usa un "StringBuffer", con tres ramas: si hay flag "verbose" imprime todos los comandos en detalle, si hay opción "command" imprime solo ese (lanzando "ArgumentException" si no existe) y si no hay nada imprime el uso básico
 3. Para sacar el valor de la opción uso el destructuring del record con "var (:option, :input) = args.getOption('command')"
 4. Añado a "HelpCommand" el método privado "_renderCommandVerbose" que formatea un comando con su uso, su ayuda, su argumento y sus opciones usando "instructionText" y una sangría
@@ -88,3 +98,15 @@ Diario de la práctica
 7. Abro "cli/bin/cli.dart" y paso al "CommandRunner" un "onOutput" que llama a la función "write" (ya disponible por el export de console.dart), manteniendo el "onError"
 8. Me muevo a la carpeta "cli" y compruebo con "dart run bin/cli.dart help --verbose" que se ve el uso detallado línea a línea y con colores
 9. Compruebo también con "dart run bin/cli.dart help --command help" y con "dart run bin/cli.dart help --command nada" que en el segundo caso sale el error de comando desconocido
+
+#### Lesson 10 ####
+1. Me pongo en la raíz "dartpedia", creo el paquete con "dart create wikipedia" y borro su carpeta "bin" con "rm -r wikipedia/bin" porque solo se usa como librería
+2. Creo el "pubspec.yaml" de la raíz con "name: _", "publish_to: none", el "sdk" igual que el mío (^3.14.0) y la lista "workspace" con cli, command_runner y wikipedia
+3. Añado "resolution: workspace" en el "pubspec.yaml" de cada uno de los tres paquetes, debajo de "version"
+4. Ejecuto "dart pub get" desde la raíz para resolver las dependencias de todo el workspace
+5. Creo la carpeta "wikipedia/lib/src/model" con "mkdir -p"
+6. Creo "wikipedia/lib/src/model/title_set.dart" con la clase "TitlesSet" y su "fromJson" que valida los tres campos con "if case" y lanza "FormatException" si no coinciden
+7. Creo "wikipedia/lib/src/model/summary.dart" con la clase "Summary" y su "fromJson" que usa un "switch" con patrones de mapa, con un caso con "description" y otro sin ella, y un caso final que lanza "FormatException"
+8. Creo "wikipedia/lib/src/model/article.dart" con la clase "Article", el método estático "listFromJson" que devuelve una lista y el método "toJson"
+9. Creo "wikipedia/lib/src/model/search_results.dart" con las clases "SearchResult" y "SearchResults", donde el "fromJson" recibe una lista y la descompone con un patrón de lista descartando las descripciones con "_"
+10. Compruebo con "dart analyze wikipedia" que no hay errores, porque en esta lección todavía no se ejecuta nada
