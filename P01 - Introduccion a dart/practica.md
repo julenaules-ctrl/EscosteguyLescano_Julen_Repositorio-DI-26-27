@@ -110,3 +110,15 @@ Diario de la práctica
 8. Creo "wikipedia/lib/src/model/article.dart" con la clase "Article", el método estático "listFromJson" que devuelve una lista y el método "toJson"
 9. Creo "wikipedia/lib/src/model/search_results.dart" con las clases "SearchResult" y "SearchResults", donde el "fromJson" recibe una lista y la descompone con un patrón de lista descartando las descripciones con "_"
 10. Compruebo con "dart analyze wikipedia" que no hay errores, porque en esta lección todavía no se ejecuta nada
+
+#### Lesson 11 ####
+1. Abro "wikipedia/pubspec.yaml" y compruebo que "test" está en "dev_dependencies", ya que venía con el paquete y no hizo falta añadirlo
+2. Creo "wikipedia/test/model_test.dart" y añado los imports de "dart:convert", "dart:io", "package:test/test.dart" y los tres modelos ("article", "search_results" y "summary")
+3. Declaro tres constantes con las rutas de los JSON de prueba ("dartLangSummaryJson", "catExtractJson" y "openSearchResponse")
+4. Creo la carpeta "wikipedia/test/test_data" y dentro los archivos "dart_lang_summary.json", "open_search_response.json" y "cat_extract.json" con ejemplos de respuestas de la API de Wikipedia
+5. En "model_test.dart" creo el "main" con un "group" que agrupa los tests de deserialización de las respuestas de Wikipedia
+6. Añado dentro del group el primer "test", que lee "dart_lang_summary.json", lo decodifica con "jsonDecode" y comprueba con "expect" que el título canónico de "Summary" es "Dart_(programming_language)"
+7. Añado el segundo "test", que lee "cat_extract.json", usa "Article.listFromJson" y comprueba que el título del primer artículo en minúsculas es "cat"
+8. Añado el tercer "test", que lee "open_search_response.json" como lista, crea un "SearchResults" y comprueba con "greaterThan(1)" que hay más de un resultado
+9. Me muevo a la carpeta "wikipedia" y ejecuto "dart test" para comprobar que todos los tests pasan
+
