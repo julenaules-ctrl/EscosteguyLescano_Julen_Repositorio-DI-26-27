@@ -131,3 +131,4 @@ Diario de la práctica
 6. Abro "wikipedia/lib/wikipedia.dart", borro el código de ejemplo y exporto los tres archivos de la api y los cuatro modelos para que otros paquetes puedan usarlos
 7. Borro "wikipedia/test/wikipedia_test.dart" con "rm" porque testeaba el código de ejemplo que acabo de reemplazar
 8. Me pongo en la carpeta "wikipedia" y ejecuto "dart test" para comprobar que los tres tests de los modelos siguen pasando
+
